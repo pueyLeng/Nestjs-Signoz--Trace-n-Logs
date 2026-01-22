@@ -16,6 +16,8 @@ export class TraceIdExceptionFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
     const response = ctx.getResponse<Response>();
 
+    console.log(exception)
+
     const span = trace.getSpan(context.active());
     const { traceId } = span!.spanContext();
 
